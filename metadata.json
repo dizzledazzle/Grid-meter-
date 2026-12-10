@@ -1,0 +1,6 @@
+{
+  "name": "GridMeter",
+  "description": "Real-time browser tab, microphone, and audio visualizer for Launchpad MIDI grid controllers with interactive virtual hardware mirror, RTA spectrum, stereo VU, and SysEx RGB support.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
