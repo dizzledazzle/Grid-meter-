@@ -153,12 +153,12 @@ export const LaunchpadSurface = React.forwardRef<LaunchpadSurfaceHandle, Launchp
             })}
 
             {/* Top-Right Corner Brand Emblem Cell */}
-            <div className="aspect-square rounded-md bg-[#060A14] border border-[#283145] overflow-hidden flex items-center justify-center p-0.5">
+            <div className="aspect-square rounded-md bg-[#0B0E16] border border-[#283145] overflow-hidden flex items-center justify-center p-0.5">
               <img
                 src="/assets/aistudio/markup_291925_06e8d497.jpg"
-                alt="Hardware emblem logo"
+                alt="DizzleMeters emblem"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain rounded-[4px]"
+                className="h-full w-auto aspect-[4/5] object-cover object-[50%_52%] mix-blend-screen"
               />
             </div>
 

@@ -58,12 +58,12 @@ export const TelemetryStrip: React.FC<TelemetryStripProps> = ({ telemetry }) => 
           </div>
         </div>
 
-        <div className="shrink-0 w-12 h-12 rounded-lg bg-[#060A14] border border-[#242936] overflow-hidden flex items-center justify-center p-0.5">
+        <div className="shrink-0 pl-2 sm:pl-3 border-l border-[#202532] flex items-center justify-center">
           <img
             src="/assets/aistudio/markup_291925_06e8d497.jpg"
-            alt="Studio logo"
+            alt="DizzleMeters logo"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-contain rounded-[4px]"
+            className="w-16 sm:w-14 aspect-[4/5] object-cover object-[50%_52%] mix-blend-screen select-none"
           />
         </div>
       </div>

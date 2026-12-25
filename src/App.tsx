@@ -22,7 +22,8 @@ import {
   MidiStats,
 } from './types/meter';
 
-const STORAGE_PRESETS_KEY = 'gridmeter_custom_presets_v1';
+const STORAGE_PRESETS_KEY = 'dizzlemeters_custom_presets_v1';
+const LEGACY_PRESETS_KEY = 'gridmeter_custom_presets_v1';
 
 const INITIAL_TELEMETRY: MeterTelemetry = {
   active: false,
@@ -113,7 +114,9 @@ export default function App() {
 
   const [customPresets, setCustomPresets] = useState<MeterPreset[]>(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_PRESETS_KEY);
+      const raw =
+        localStorage.getItem(STORAGE_PRESETS_KEY) ??
+        localStorage.getItem(LEGACY_PRESETS_KEY);
       return raw ? (JSON.parse(raw) as MeterPreset[]) : [];
     } catch {
       return [];
@@ -415,13 +418,15 @@ export default function App() {
             href="#console"
             className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0"
           >
-            <img
-              src="/assets/aistudio/markup_291925_06e8d497.jpg"
-              alt="GridMeter logo"
-              referrerPolicy="no-referrer"
-              className="w-8 h-8 rounded-lg object-cover border border-[#242936] bg-[#060A14]"
-            />
-            <span>GridMeter</span>
+            <span className="w-8 h-8 rounded-lg border border-[#242936] bg-[#0B0E16] overflow-hidden flex items-center justify-center shrink-0">
+              <img
+                src="/assets/aistudio/markup_291925_06e8d497.jpg"
+                alt="DizzleMeters logo"
+                referrerPolicy="no-referrer"
+                className="h-full w-auto aspect-[4/5] object-cover object-[50%_52%] mix-blend-screen"
+              />
+            </span>
+            <span>DizzleMeters</span>
           </a>
 
           {/* Zone 2: 4 Single-Line Text Navigation Links */}
@@ -472,19 +477,19 @@ export default function App() {
       {/* Main Studio Console */}
       <main id="console" className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6">
         {/* Compact Intro Context Bar (above console, zero pills) */}
-        <div className="relative overflow-hidden flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 py-1">
+        <div className="relative overflow-hidden flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 py-1 min-h-[116px] sm:min-h-0">
           <img
             src="/assets/aistudio/markup_291925_06e8d497.jpg"
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
-            className="pointer-events-none select-none absolute right-0 sm:right-4 top-1/2 -translate-y-1/2 w-36 h-36 sm:w-44 sm:h-44 object-contain opacity-35 mix-blend-screen"
+            className="pointer-events-none select-none absolute right-0 top-0 sm:right-6 sm:top-1/2 sm:-translate-y-1/2 w-[132px] sm:w-[116px] aspect-[4/5] object-cover object-[50%_52%] opacity-40 mix-blend-screen"
           />
           <div className="relative z-10 max-w-2xl">
-            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white text-balance">
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white text-balance [text-shadow:0_1px_12px_rgba(11,13,17,0.9)]">
               Launchpad &amp; Grid Audio Meter
             </h1>
-            <p className="text-sm text-[#9AA3B5] mt-1">
+            <p className="text-sm text-[#A5AEC0] mt-1 [text-shadow:0_1px_10px_rgba(11,13,17,0.95)]">
               Stream browser tab, mic, or local audio straight to Novation Launchpad LEDs or play the interactive hardware mirror below.
             </p>
           </div>
@@ -570,11 +575,11 @@ export default function App() {
       {/* Quiet Footer */}
       <footer className="border-t border-[#1A1E28] mt-8">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B7487]">
-          <span>GridMeter · Web Audio &amp; Web MIDI Hardware Visualizer</span>
+          <span>DizzleMeters · Web Audio &amp; Web MIDI Hardware Visualizer</span>
           <div className="flex items-center gap-4">
             <a
-              href="/gridmeter-source.zip"
-              download="gridmeter-source.zip"
+              href="/dizzlemeters-source.zip"
+              download="dizzlemeters-source.zip"
               className="hover:text-[#D1D6E0] transition-colors whitespace-nowrap shrink-0"
             >
               Download Source (.zip)
